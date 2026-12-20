@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री नवरात्रौत्सव २०२६ - महाउत्सव</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe0b2, #ffccbc, #f8bbd0);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #3b0007;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* पुष्पवृष्टी (Falling Flowers Animation - Top to Bottom Rain Effect) */
+        .flower-rain {
+            position: fixed;
+            top: -10vh;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            display: block;
+            top: -20px;
+            font-size: 24px;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(136, 14, 41, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(136, 14, 41, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffd54f;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        nav ul li a:hover {
+            color: #ffd54f;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Sections */
+        .section {
+            padding: 70px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #880e29;
+            margin-bottom: 15px;
+            font-size: 38px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 6px rgba(255, 152, 0, 0.3);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #4a151b;
+            font-weight: 500;
+        }
+
+        /* Home Banner Glow Effect */
+        .banner-container {
+            position: relative;
+            margin-top: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(136, 14, 41, 0.3);
+            border: 4px solid #ff8f00;
+        }
+
+        .banner-img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .banner-container:hover .banner-img {
+            transform: scale(1.05);
+        }
+
+        /* Front Page Festival Celebration Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 248, 225, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(136, 14, 41, 0.12);
+            text-align: left;
+            border-top: 6px solid #e65100;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(136, 14, 41, 0.25);
+            background: #fff;
+        }
+
+        .info-card h3 {
+            color: #ad1457;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        /* Devi Grid with Smooth Transitions */
+        .devi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .devi-card {
+            background: rgba(255, 248, 225, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: left;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 2px solid rgba(255, 143, 0, 0.4);
+            position: relative;
+        }
+
+        .devi-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(136, 14, 41, 0.3);
+            border-color: #880e29;
+            background: #fff;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .devi-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+        }
+
+        .devi-card:hover img {
+            transform: scale(1.12);
+            filter: brightness(1.05);
+        }
+
+        .devi-info {
+            padding: 20px;
+        }
+
+        .devi-info h3 {
+            color: #880e29;
+            margin-bottom: 8px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .devi-info p {
+            font-size: 15px;
+            color: #5c1d24;
+        }
+
+        /* Greetings Box */
+        .greeting-container {
+            background: linear-gradient(145deg, #fff8e1, #ffecb3);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 12px 35px rgba(136, 14, 41, 0.2);
+            max-width: 650px;
+            margin: 30px auto;
+            text-align: left;
+            border: 3px solid #ffb74d;
+        }
+
+        .greeting-container label {
+            font-weight: 600;
+            color: #880e29;
+            font-size: 16px;
+        }
+
+        .greeting-container input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0 25px 0;
+            border: 2px solid #ffa726;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            background: #fff;
+        }
+
+        .greeting-container input:focus {
+            border-color: #880e29;
+            box-shadow: 0 0 12px rgba(136, 14, 41, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #c2185b, #e65100);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(194, 24, 91, 0.4);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #880e29, #bf360c);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(136, 14, 41, 0.6);
+        }
+
+        #outputCard {
+            margin-top: 25px;
+            padding: 25px;
+            background: #fff;
+            border-left: 6px solid #880e29;
+            border-radius: 15px;
+            display: none;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #1a0004;
+            color: #ffe0b2;
+            margin-top: 50px;
+            font-size: 15px;
+            border-top: 4px solid #ff8f00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- पुष्पवृष्टी (Falling Flowers Animation Layer) -->
+    <div class="flower-rain" id="flowerRain"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">🪔 नवरात्रौत्सव २०२६</div>
+        <ul>
+            <li><a href="#home">मुखपृष्ठ</a></li>
+            <li><a href="#devi">नवदुर्गा</a></li>
+            <li><a href="#greetings">शुभेच्छा कार्ड</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. Front Page (Home Section + Festival Celebration Info) -->
+    <section id="home" class="section">
+        <h1>शुभ नवरात्रौत्सव! 🙏</h1>
+        <p>या पवित्र नवरात्रीच्या उत्सवात माँ दुर्गा आपल्या सर्वांच्या जीवनात सुख, समृद्धी, आरोग्य आणि प्रचंड आनंद घेऊन येवो!</p>
+        
+        <div class="banner-container">
+            <img src="navratri.jpg">
+        </div>
+
+        <div style="margin-top: 60px; text-align: left;">
+            <h2 style="color: #880e29; font-size: 30px; text-align: center; margin-bottom: 10px;">नवरात्रौत्सव साजरा कसा केला जातो?</h2>
+            <p style="text-align: center; margin-bottom: 25px;">भारतात नवरात्र हा अत्यंत उत्साह, आनंद आणि आदराने साजरा केला जाणारा प्रमुख सण आहे.</p>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🪴 घटस्थापना (पहिली माळ)</h3>
+                    <p>नवरात्रीच्या पहिल्या दिवशी घरोघरी मातीच्या घटाची स्थापना केली जाते. जव किंवा धान्याची पेरणी केली जाते आणि अखंड दिवा लावला जातो.</p>
+                </div>
+                <div class="info-card">
+                    <h3>💃 गरबा आणि दांडिया</h3>
+                    <p>नऊ रात्री देवीच्या आदिशक्तीच्या सन्मानार्थ पारंपरिक गरबा आणि दांडिया रास खेळली जाते. यामध्ये सर्वजण पारंपरिक वेषभूषेत सहभागी होतात.</p>
+                </div>
+                <div class="info-card">
+                    <h3>👧 कन्या पूजन (अष्टमी/नवमी)</h3>
+                    <p>नवरात्रीच्या आठव्या किंवा नवव्या दिवशी लहान कुमारिकांचे पूजन करून त्यांना आदराने भोजन दिले जाते, ज्यांना देवीचे रूप मानले जाते.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background: #ffb74d; max-width: 1100px; margin: 0 auto;">
+
+    <!-- 2. 9 Devi Section (Photos & Info) -->
+    <section id="devi" class="section">
+        <h1>माता दुर्गाची ९ रूपे (नवदुर्गा)</h1>
+        <p>नऊ दिवसांत देवीच्या नऊ रूपांची मनोभावे केलेली पूजा सर्व संकटांचा नाश करते.</p>
+
+        <div class="devi-grid">
+            <!-- 1. Shailputri -->
+            <div class="devi-card">
+                <div class="image-box"><img src="shailputri.jpg" alt="Shailputri"></div>
+                <div class="devi-info">
+                    <h3>१. माँ शैलपुत्री</h3>
+                    <p>पहिली माळ: पर्वतराज हिमालय यांची पुत्री, बैल हे वाहन असलेल्या देवीचे शांत व पवित्र रूप.</p>
+                </div>
+            </div>
+
+            <!-- 2. Brahmacharini -->
+            <div class="devi-card">
+                <div class="image-box"><img src="bramhcharani.jpg" alt="Brahmacharini"></div>
+                <div class="devi-info">
+                    <h3>२. माँ ब्रह्मचारिणी</h3>
+                    <p>दुसरी माळ: तपस्या, त्याग, वैराग्य आणि ज्ञानाचे प्रतीक असलेले तेजोमय रूप.</p>
+                </div>
+            </div>
+
+            <!-- 3. Chandraghanta -->
+            <div class="devi-card">
+                <div class="image-box"><img src="chandraghanta.jpg" alt="Chandraghanta"></div>
+                <div class="devi-info">
+                    <h3>३. माँ चंद्रघंटा</h3>
+                    <p>तिसरी माळ: मस्तकावर घंटीच्या आकाराचा अर्धचंद्र धारण करणाऱ्या शक्तीचे रूप.</p>
+                </div>
+            </div>
+
+            <!-- 4. Kushmanda -->
+            <div class="devi-card">
+                <div class="image-box"><img src="kashmunda.jpg" alt="Kushmanda"></div>
+                <div class="devi-info">
+                    <h3>४. माँ कूष्मांडा</h3>
+                    <p>चौथी माळ: आपल्या मंद हास्याने संपूर्ण ब्रम्हांड निर्माण करणाऱ्या आदिशक्तीचे रूप.</p>
+                </div>
+            </div>
+
+            <!-- 5. Skandamata -->
+            <div class="devi-card">
+                <div class="image-box"><img src="Skandmata.jpg" alt="Skandamata"></div>
+                <div class="devi-info">
+                    <h3>५. माँ स्कंदमाता</h3>
+                    <p>पाचवी माळ: कार्तिकेयांच्या (स्कंद) माता असलेले अत्यंत करुणामयी व मातृत्वाचे रूप.</p>
+                </div>
+            </div>
+
+            <!-- 6. Katyayani -->
+            <div class="devi-card">
+                <div class="image-box"><img src="katyayani.jpg" alt="Katyayani"></div>
+                <div class="devi-info">
+                    <h3>६. माँ कात्यायनी</h3>
+                    <p>साहवी माळ: महर्षी कात्यायन यांच्या घरी जन्मलेल्या तेजस्वी व योद्ध्या देवीचे रूप.</p>
+                </div>
+            </div>
+
+            <!-- 7. Kalaratri -->
+            <div class="devi-card">
+                <div class="image-box"><img src="kalratri.jpg" alt="Kalaratri"></div>
+                <div class="devi-info">
+                    <h3>७. माँ कालरात्री</h3>
+                    <p>सातवी माळ: दुष्टांचा संहार करणारे आणि अंधकार नष्ट करणारे माता दुर्गाचे रौद्र रूप.</p>
+                </div>
+            </div>
+
+            <!-- 8. Mahagauri -->
+            <div class="devi-card">
+                <div class="image-box"><img src="mahagouri.jpg" alt="Mahagauri"></div>
+                <div class="devi-info">
+                    <h3>८. माँ महागौरी</h3>
+                    <p>आठवी माळ: अत्यंत शांत, गोऱ्या वर्णाच्या, निर्मळ आणि पावित्र्याचे प्रतीक असलेले रूप.</p>
+                </div>
+            </div>
+
+            <!-- 9. Siddhidatri -->
+            <div class="devi-card">
+                <div class="image-box"><img src="Siddhidatri.jpg" alt="Siddhidatri"></div>
+                <div class="devi-info">
+                    <h3>९. माँ सिद्धिदात्री</h3>
+                    <p>नववी माळ: सर्व प्रकारच्या सिद्धी, ज्ञान आणि मोक्ष प्रदान करणाऱ्या देवीचे रूप.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background: #ffb74d; max-width: 1100px; margin: 0 auto;">
+
+    <!-- 3. Greetings Section (Card Generator) -->
+    <section id="greetings" class="section">
+        <h1>नवरात्रीच्या हार्दिक शुभेच्छा कार्ड</h1>
+        <p>तुमचे नाव प्रविष्ट करा आणि आकर्षक शुभेच्छा संदेश तयार करा!</p>
+
+        <div class="greeting-container">
+            <label for="username">तुमचे नाव:</label>
+            <input type="text" id="username" placeholder="उदा. रोहन पाटील">
+            <button class="btn" onclick="generateCard()">✨ शुभेच्छा कार्ड बनवा ✨</button>
+
+            <div id="outputCard">
+                <h3 style="color: #880e29; font-size: 24px;">🪔 शुभ नवरात्रौत्सव २०२६! 🪔</h3>
+                <p id="wishText" style="margin-top: 15px; font-size: 16px; color: #4a151b;"></p>
+                <p style="margin-top: 20px; font-weight: bold; color: #c2185b; font-size: 18px;" id="senderName"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; २०२६ नवरात्रौत्सव महाविशेष | सर्व हक्क राखीव 🙏</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // पुष्पवृष्टी (Falling Flowers Generator)
+        function createFlowers() {
+            const container = document.getElementById('flowerRain');
+            const symbols = ['🌸', '🪔', '🌺', '✨', '🌷', '💐'];
+            
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 5 + 5) + 's'; // 5 te 10 seconds madhe khali yeil
+                flower.style.fontSize = (Math.random() * 10 + 18) + 'px';
+                
+                container.appendChild(flower);
+
+                // 10 second nantar element delete hoil jeणेकरून memory load honar nahi
+                setTimeout(() => {
+                    flower.remove();
+                }, 10000);
+            }, 400);
+        }
+
+        createFlowers();
+
+        // Greeting Card Generator Function
+        function generateCard() {
+            const name = document.getElementById('username').value;
+            if(name.trim() === "") {
+                alert("कृपया पहिले तुमचे नाव प्रविष्ट करा!");
+                return;
+            }
+            
+            const wishText = "या पवित्र नवरात्रौत्सवात माता दुर्गा आपल्या सर्व मनोकामना पूर्ण करो आणि आपल्या संपूर्ण कुटुंबाला सुख, शांती, आरोग्य आणि अमाप समृद्धी लाभो, हीच सदिच्छा!";
+            
+            document.getElementById('wishText').innerText = wishText;
+            document.getElementById('senderName').innerText = "शुभेच्छुक: " + name;
+            document.getElementById('outputCard').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
